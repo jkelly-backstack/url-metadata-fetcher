@@ -1,80 +1,107 @@
 # URL Metadata Fetcher
 
-Fetch Open Graph and Twitter Card metadata from any URL. Perfect for link previews, social media tools, and content aggregation.
+Extract title, description, images, Open Graph tags, and more from any URL. CLI tool and Python library.
 
 ## Features
 
-- ✅ Extracts Open Graph (og:*) tags
-- ✅ Extracts Twitter Card (*:twitter) tags  
-- ✅ Falls back to standard meta tags
-- ✅ Extracts favicon URLs
-- ✅ Returns structured JSON output
-- ✅ Zero dependencies (just Python + requests + beautifulsoup4)
+- **Title & Description** - Extracts page title and meta descriptions
+- **Open Graph Support** - Parses all OG meta tags
+- **Twitter Cards** - Extracts Twitter Card metadata
+- **Image Detection** - Finds OG images and favicons
+- **Batch Processing** - Process multiple URLs from a file
+- **JSON Output** - Programmatic access for API integration
 
 ## Installation
 
 ```bash
-# Clone or download
-git clone https://github.com/aiden-backstack/url-metadata-fetcher.git
-cd url-metadata-fetcher
-
-# Install dependencies
-pip install requests beautifulsoup4
+pip install -r requirements.txt
 ```
 
 ## Usage
 
-### Command Line
+### Single URL
 
 ```bash
-python fetch_metadata.py https://example.com
+python url_metadata.py https://example.com
 ```
 
-### Python API
+### Batch from file
+
+```bash
+python url_metadata.py --file urls.txt
+```
+
+### JSON output
+
+```bash
+python url_metadata.py --json https://example.com
+```
+
+### Custom timeout
+
+```bash
+python url_metadata.py --timeout 5 https://example.com
+```
+
+## Output Example
+
+```
+============================================================
+📄 Example Domain
+============================================================
+🔗 URL: https://example.com
+
+📝 Description:
+   Example Domain
+
+🖼️  Images found: 0
+
+📊 Open Graph tags: 0
+```
+
+## Python API
 
 ```python
-from fetch_metadata import fetch_metadata
+from url_metadata import URLMetadataFetcher
 
-metadata = fetch_metadata("https://example.com")
-print(metadata['title'])      # Page title
-print(metadata['description']) # Meta description
-print(metadata['image'])      # Social preview image
+fetcher = URLMetadataFetcher()
+metadata = fetcher.fetch('https://example.com')
+
+print(metadata['title'])
+print(metadata['description'])
+print(metadata['images'])
 ```
 
-### Example Output
+## As a Library
 
-```json
-{
-  "url": "https://example.com",
-  "success": true,
-  "title": "Example Domain",
-  "description": "Example domain for testing and documentation.",
-  "image": "https://example.com/preview.jpg",
-  "site_name": "Example",
-  "type": "website",
-  "favicon": "https://example.com/favicon.ico"
-}
+```python
+from url_metadata import URLMetadataFetcher
+
+# Custom timeout
+fetcher = URLMetadataFetcher(timeout=15)
+
+# Fetch single URL
+data = fetcher.fetch('https://example.com')
+
+# Access various fields
+print(data['title'])
+print(data.get('description'))
+print(data['og_tags'])
+print(data['images'])
 ```
-
-## Use Cases
-
-- 🔗 Link preview generators
-- 📱 Social media sharing tools
-- 📊 Content aggregators
-- 🔍 SEO analysis tools
-- 🛒 Affiliate link managers
-- 📝 Content curation platforms
-
-## Dependencies
-
-- Python 3.7+
-- requests
-- beautifulsoup4
 
 ## License
 
-MIT License - free to use and modify.
+MIT License - feel free to use in your projects.
 
 ---
 
-**Like this tool?** [Buy me a coffee ☕](https://donate.stripe.com/aiden-backstack)
+## Support This Project
+
+If this tool is useful to you, consider supporting development:
+
+☕ **Buy me a coffee:** https://buymeacoffee.com/aidencole
+
+💚 **Support ongoing development:** https://buymeacoffee.com/aidencole
+
+Your support helps keep this project alive and improving!
